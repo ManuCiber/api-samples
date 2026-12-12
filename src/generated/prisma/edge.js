@@ -39,12 +39,12 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 7.10.0
- * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 Prisma.prismaVersion = {
-  client: "7.10.0",
-  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 Prisma.PrismaClientKnownRequestError = PrismaClientKnownRequestError;
@@ -189,8 +189,8 @@ exports.Prisma.ModelName = {
  */
 const config = {
   "previewFeatures": [],
-  "clientVersion": "7.10.0",
-  "engineVersion": "0edf323efd1d98336f3f0a68684b56f689b900d3",
+  "clientVersion": "7.10.1",
+  "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
   "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Usuario {\n  id         String   @id @default(uuid())\n  nombre     String\n  email      String   @unique\n  password   String\n  role       String   @default(\"ALMACENISTA\")\n  created_at DateTime @default(now())\n  updated_at DateTime @updatedAt\n\n  @@map(\"Usuarios\")\n}\n\nmodel Muestra {\n  id              String          @id @default(uuid())\n  nombre          String\n  existencias     Int\n  umbral_minimo   Int\n  created_at      DateTime        @default(now())\n  entregas        Entrega[]\n  logs_inventario LogInventario[]\n\n  @@map(\"Muestras\")\n}\n\nmodel Visitador {\n  id                 String    @id @default(uuid())\n  nombre             String\n  zona               String\n  muestras_asignadas Int\n  created_at         DateTime  @default(now())\n  entregas           Entrega[]\n\n  @@map(\"Visitadores\")\n}\n\nmodel Entrega {\n  id               String    @id @default(uuid())\n  muestra_id       String\n  muestra          Muestra   @relation(fields: [muestra_id], references: [id])\n  visitador_id     String\n  visitador        Visitador @relation(fields: [visitador_id], references: [id])\n  nombre_visitador String?\n  nombre_muestra   String?\n  cantidad         Int\n  fecha            DateTime  @db.Date\n  hora             DateTime  @db.Time\n  estado           String?\n  folio            String?\n  created_at       DateTime  @default(now())\n\n  @@map(\"Entregas\")\n}\n\nmodel LogInventario {\n  id              String   @id @default(uuid())\n  muestra_id      String?\n  muestra         Muestra? @relation(fields: [muestra_id], references: [id])\n  tipo_movimiento String\n  cantidad        Int\n  descripcion     String?\n  usuario_id      String?\n  created_at      DateTime @default(now())\n\n  @@map(\"Logs_Inventario\")\n}\n\nmodel OperacionEntrega {\n  clave     String   @id\n  huella    String\n  respuesta Json?\n  creada_en DateTime @default(now())\n}\n"
 }

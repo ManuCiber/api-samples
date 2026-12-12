@@ -7,3 +7,5 @@ allowBuilds:
 permissions:
   dotenv:
     skills: true
+  esbuild:
+    build: true
